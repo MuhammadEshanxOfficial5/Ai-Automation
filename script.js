@@ -94,6 +94,102 @@ const cars = [
         badge: "Ready for the open road",
         image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=82",
         description: "All-electric range with a little Mustang spirit. The Mach-E makes the school run and the scenic route feel like the best part of the day."
+    },
+    {
+        id: "mercedes-c300",
+        make: "Mercedes-Benz",
+        name: "C 300",
+        year: 2023,
+        price: 46900,
+        category: "sedan",
+        fuel: "Petrol",
+        mileage: "8,900 mi",
+        transmission: "Automatic",
+        color: "Obsidian Black",
+        location: "Chicago, IL",
+        badge: "Luxury, simplified",
+        image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=82",
+        description: "A polished and comfortable executive sedan with a beautifully crafted interior and confident turbocharged performance."
+    },
+    {
+        id: "land-rover-defender",
+        make: "Land Rover",
+        name: "Defender 110",
+        year: 2022,
+        price: 66900,
+        category: "suv",
+        fuel: "Petrol",
+        mileage: "16,750 mi",
+        transmission: "Automatic",
+        color: "Pangea Green",
+        location: "Denver, CO",
+        badge: "Built for adventure",
+        image: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=82",
+        description: "Iconic design meets genuine all-terrain capability. The Defender 110 is spacious, durable, and ready for wherever the road disappears."
+    },
+    {
+        id: "chevrolet-camaro",
+        make: "Chevrolet",
+        name: "Camaro 2SS",
+        year: 2022,
+        price: 42900,
+        category: "coupe",
+        fuel: "Petrol",
+        mileage: "11,300 mi",
+        transmission: "Automatic",
+        color: "Rapid Blue",
+        location: "Dallas, TX",
+        badge: "Pure American muscle",
+        image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=82",
+        description: "A V8-powered modern classic with a bold stance, responsive handling, and the unmistakable sound of American muscle."
+    },
+    {
+        id: "hyundai-ioniq5",
+        make: "Hyundai",
+        name: "IONIQ 5 Limited",
+        year: 2024,
+        price: 41900,
+        category: "electric",
+        fuel: "Electric",
+        mileage: "4,600 mi",
+        transmission: "Automatic",
+        color: "Digital Teal",
+        location: "Atlanta, GA",
+        badge: "Future forward",
+        image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=82",
+        description: "Retro-futuristic style, rapid charging, and a calm, airy cabin make the IONIQ 5 an exceptionally easy electric SUV to live with."
+    },
+    {
+        id: "lexus-es350",
+        make: "Lexus",
+        name: "ES 350",
+        year: 2023,
+        price: 39900,
+        category: "sedan",
+        fuel: "Petrol",
+        mileage: "14,200 mi",
+        transmission: "Automatic",
+        color: "Caviar",
+        location: "Phoenix, AZ",
+        badge: "Quiet confidence",
+        image: "https://images.unsplash.com/photo-1620891549027-942fdc95d3f5?auto=format&fit=crop&w=1000&q=82",
+        description: "Smooth, serene, and beautifully finished, this ES 350 delivers effortless commuting and the long-distance comfort Lexus is known for."
+    },
+    {
+        id: "mazda-cx50",
+        make: "Mazda",
+        name: "CX-50 Turbo",
+        year: 2024,
+        price: 37900,
+        category: "suv",
+        fuel: "Petrol",
+        mileage: "6,120 mi",
+        transmission: "Automatic",
+        color: "Soul Red",
+        location: "Boston, MA",
+        badge: "Driver's choice",
+        image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1000&q=82",
+        description: "A compact SUV with genuinely engaging handling, upscale cabin details, and turbocharged power for roads beyond the commute."
     }
 ];
 
@@ -115,7 +211,7 @@ let toastTimeout;
 
 function readSavedCars() {
     try {
-        const saved = JSON.parse(localStorage.getItem("motorly-saved-cars") || "[]");
+        const saved = JSON.parse(localStorage.getItem("best-motors-saved-cars") || "[]");
         return new Set(Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : []);
     } catch (error) {
         console.warn("Saved cars could not be read from this browser.", error);
@@ -135,7 +231,7 @@ function formatPrice(price) {
 
 function persistSavedCars() {
     try {
-        localStorage.setItem("motorly-saved-cars", JSON.stringify([...savedCars]));
+        localStorage.setItem("best-motors-saved-cars", JSON.stringify([...savedCars]));
     } catch (error) {
         console.warn("Saved cars could not be stored in this browser.", error);
         showToast("Your browser couldn't save this car. Check your storage settings.");
@@ -283,7 +379,7 @@ function openCarDetails(car) {
         return item;
     }));
     document.querySelector("#dialog-contact").href =
-        `mailto:hello@motorly.example?subject=${encodeURIComponent(`I'm interested in the ${car.year} ${car.make} ${car.name}`)}`;
+        `mailto:hello@bestmotors.example?subject=${encodeURIComponent(`I'm interested in the ${car.year} ${car.make} ${car.name}`)}`;
     dialog.showModal();
 }
 
