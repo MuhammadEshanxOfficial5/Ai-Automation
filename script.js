@@ -32,6 +32,86 @@ const cars = [
         description: "Have your cake and charge it, too. The 330e pairs the familiar fun of a 3 Series with useful electric range and all-weather xDrive confidence."
     },
     {
+        id: "suzuki-swift-sport",
+        make: "Suzuki",
+        name: "Swift Sport",
+        year: 2023,
+        price: 23900,
+        category: "hatchback",
+        fuel: "Petrol",
+        mileage: "8,300 mi",
+        transmission: "Manual",
+        color: "Champion Yellow",
+        location: "Portland, OR",
+        badge: "Small car, big fun",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=82",
+        description: "Light, lively, and easy to park, the Swift Sport brings playful handling and everyday practicality together in one compact hatchback."
+    },
+    {
+        id: "suzuki-vitara",
+        make: "Suzuki",
+        name: "Vitara",
+        year: 2022,
+        price: 26900,
+        category: "suv",
+        fuel: "Petrol",
+        mileage: "16,200 mi",
+        transmission: "Automatic",
+        color: "Sphere Blue",
+        location: "Boulder, CO",
+        badge: "Weekend ready",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=82",
+        description: "A compact, practical SUV with a comfortable cabin and versatile space for daily commutes, errands, and weekend trips."
+    },
+    {
+        id: "suzuki-baleno",
+        make: "Suzuki",
+        name: "Baleno",
+        year: 2023,
+        price: 21400,
+        category: "hatchback",
+        fuel: "Petrol",
+        mileage: "9,700 mi",
+        transmission: "Automatic",
+        color: "Nexa Blue",
+        location: "Austin, TX",
+        badge: "Easy everyday driving",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=82",
+        description: "An efficient hatchback with a roomy interior, easy-to-use features, and a compact footprint that fits city life."
+    },
+    {
+        id: "suzuki-jimny",
+        make: "Suzuki",
+        name: "Jimny",
+        year: 2022,
+        price: 28900,
+        category: "suv",
+        fuel: "Petrol",
+        mileage: "13,100 mi",
+        transmission: "Automatic",
+        color: "Jungle Green",
+        location: "Denver, CO",
+        badge: "Little off-roader",
+        image: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=82",
+        description: "A compact 4x4 with a distinctive shape and go-anywhere character, ready for trails as well as the everyday drive."
+    },
+    {
+        id: "bmw-x5",
+        make: "BMW",
+        name: "X5 xDrive40i",
+        year: 2022,
+        price: 54900,
+        category: "suv",
+        fuel: "Petrol",
+        mileage: "19,500 mi",
+        transmission: "Automatic",
+        color: "Phytonic Blue",
+        location: "Seattle, WA",
+        badge: "Room for the whole crew",
+        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=82",
+        description: "A spacious, refined SUV with confident xDrive traction, a comfortable cabin, and plenty of room for weekday errands or weekend escapes."
+    },
+    {
         id: "tesla-model-3",
         make: "Tesla",
         name: "Model 3 Long Range",
@@ -203,6 +283,7 @@ const favoritesToggle = document.querySelector("#favorites-toggle");
 const savedCount = document.querySelector("#saved-count");
 const dialog = document.querySelector("#car-dialog");
 const toast = document.querySelector("#toast");
+const allCarsCount = document.querySelector("#all-cars-count");
 
 let activeFilter = "all";
 let showFavorites = false;
@@ -333,6 +414,7 @@ function renderCars() {
     const visibleCars = getVisibleCars();
     grid.replaceChildren(...visibleCars.map(makeCarCard));
     resultsCount.textContent = String(visibleCars.length);
+    allCarsCount.textContent = String(cars.length);
     emptyState.hidden = visibleCars.length !== 0;
     grid.hidden = visibleCars.length === 0;
     savedCount.textContent = String(savedCars.size);

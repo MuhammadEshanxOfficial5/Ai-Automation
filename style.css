@@ -36,7 +36,7 @@ button { color: inherit; }
 
 .hero { position: relative; min-height: 506px; height: min(570px, 46vw); overflow: hidden; color: #fff; background: var(--navy); }
 .hero-background, .hero-shade { position: absolute; inset: 0; }
-.hero-background { background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=88"); background-position: center 57%; background-size: cover; transform: scale(1.015); animation: hero-appear 1.2s ease-out both; }
+.hero-background { background-image: url("https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2200&q=88"); background-position: center 57%; background-size: cover; transform: scale(1.015); animation: hero-appear 1.2s ease-out both; }
 .hero-shade { background: linear-gradient(90deg, rgba(10, 20, 33, .85) 0%, rgba(12, 21, 33, .64) 38%, rgba(12, 21, 33, .12) 76%), linear-gradient(0deg, rgba(8, 15, 25, .27), transparent 37%); }
 .hero-content { position: relative; z-index: 1; padding-top: clamp(80px, 10.1vw, 128px); }
 .eyebrow, .section-kicker { color: #f2b799; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
