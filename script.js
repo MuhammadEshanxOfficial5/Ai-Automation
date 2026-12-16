@@ -60,7 +60,12 @@ const cars = [
         color: "Pure White",
         location: "Portland, OR",
         badge: "Smart city runabout",
-        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=82",
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/960px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg",
+        imageAlt: "Representative photo of a 2024 Suzuki Swift hybrid",
+        imageCredit: "Alexander-93 / Wikimedia Commons",
+        imageSource: "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+        imageLicense: "CC BY-SA 4.0",
+        imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
         description: "A compact and economical hatchback with a comfortable cabin, easy maneuverability, and practical features for everyday driving."
     },
     {
@@ -342,6 +347,26 @@ function formatPrice(price) {
     }).format(price);
 }
 
+function makeImageCredit(car) {
+    const credit = document.createElement("span");
+    credit.className = "image-credit";
+
+    const sourceLink = document.createElement("a");
+    sourceLink.href = car.imageSource;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = `Photo: ${car.imageCredit}`;
+
+    const licenseLink = document.createElement("a");
+    licenseLink.href = car.imageLicenseUrl;
+    licenseLink.target = "_blank";
+    licenseLink.rel = "noopener noreferrer";
+    licenseLink.textContent = car.imageLicense;
+
+    credit.append(sourceLink, " · ", licenseLink);
+    return credit;
+}
+
 function persistSavedCars() {
     try {
         localStorage.setItem("best-motors-saved-cars", JSON.stringify([...savedCars]));
@@ -383,7 +408,7 @@ function makeCarCard(car, index) {
     photo.className = "car-photo";
     const image = document.createElement("img");
     image.src = car.image;
-    image.alt = `${car.year} ${car.make} ${car.name}`;
+    image.alt = car.imageAlt || `${car.year} ${car.make} ${car.name}`;
     image.loading = "lazy";
     image.onerror = () => {
         image.onerror = null;
@@ -403,6 +428,7 @@ function makeCarCard(car, index) {
     favorite.addEventListener("click", () => toggleSavedCar(car));
 
     photo.append(image, badge, favorite);
+    if (car.imageSource) photo.append(makeImageCredit(car));
 
     const info = document.createElement("div");
     info.className = "car-info";
@@ -475,7 +501,11 @@ function toggleSavedCar(car) {
 
 function openCarDetails(car) {
     document.querySelector("#dialog-image").src = car.image;
-    document.querySelector("#dialog-image").alt = `${car.year} ${car.make} ${car.name}`;
+    document.querySelector("#dialog-image").alt = car.imageAlt || `${car.year} ${car.make} ${car.name}`;
+    const imageCredit = document.querySelector("#dialog-image-credit");
+    imageCredit.replaceChildren();
+    imageCredit.hidden = !car.imageSource;
+    if (car.imageSource) imageCredit.append(makeImageCredit(car));
     document.querySelector("#dialog-kicker").textContent = `${car.make} · ${car.location}`;
     document.querySelector("#dialog-title").textContent = `${car.year} ${car.name}`;
     document.querySelector("#dialog-price").textContent = formatPrice(car.price);
