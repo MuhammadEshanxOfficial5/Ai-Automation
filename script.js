@@ -48,6 +48,38 @@ const cars = [
         description: "Light, lively, and easy to park, the Swift Sport brings playful handling and everyday practicality together in one compact hatchback."
     },
     {
+        id: "suzuki-swift-glx-vvt",
+        make: "Suzuki",
+        name: "Swift GLX VVT",
+        year: 2022,
+        price: 18900,
+        category: "hatchback",
+        fuel: "Petrol",
+        mileage: "14,600 mi",
+        transmission: "Automatic",
+        color: "Pure White",
+        location: "Portland, OR",
+        badge: "Smart city runabout",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=82",
+        description: "A compact and economical hatchback with a comfortable cabin, easy maneuverability, and practical features for everyday driving."
+    },
+    {
+        id: "bmw-320i",
+        make: "BMW",
+        name: "320i Sport",
+        year: 2022,
+        price: 36900,
+        category: "sedan",
+        fuel: "Petrol",
+        mileage: "17,800 mi",
+        transmission: "Automatic",
+        color: "Mineral Grey",
+        location: "Seattle, WA",
+        badge: "A classic sport sedan",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=82",
+        description: "A well-balanced sport sedan with responsive handling, a refined interior, and the everyday comfort of the BMW 3 Series."
+    },
+    {
         id: "suzuki-vitara",
         make: "Suzuki",
         name: "Vitara",
